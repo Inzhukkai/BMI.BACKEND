@@ -1,27 +1,16 @@
-
 const express = require('express');
 const path = require('path');
-
 const app = express();
 
-// Middleware
 app.use(express.urlencoded({ extended: true }));
-
-// Connect CSS folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// GET: Show HTML page
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'index.html'));
 });
-
-// POST: Calculate BMI
 app.post('/calculate-bmi', (req, res) => {
-
     const weight = Number(req.body.weight);
     const height = Number(req.body.height);
-
-    // Validate input
     if (
         !Number.isFinite(weight) ||
         !Number.isFinite(height) ||
@@ -45,11 +34,7 @@ app.post('/calculate-bmi', (req, res) => {
             </html>
         `);
     }
-
-    // Calculate BMI
     const bmi = weight / (height **2);
-
-    // Determine BMI category
     let category;
     let categoryClass;
 
@@ -66,8 +51,6 @@ app.post('/calculate-bmi', (req, res) => {
         category = 'Obese';
         categoryClass = 'obese';
     }
-
-    // Display BMI result
     res.send(`
         <!DOCTYPE html>
         <html>
@@ -97,8 +80,6 @@ app.post('/calculate-bmi', (req, res) => {
         </html>
     `);
 });
-
-// Start server
 const PORT = 3000;
 
 app.listen(PORT, () => {

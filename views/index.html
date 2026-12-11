@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>BMI Calculator</h1>
+
+        <p class="description">
+            Calculate your Body Mass Index
+        </p>
+
+        <form action="/calculate-bmi" method="POST">
+
+            <label>Weight (kg):</label>
+            <input
+                type="number"
+                name="weight"
+                step="any"
+                min="0.01"
+                placeholder="Enter your weight"
+                required
+            >
+
+            <label>Height (meters):</label>
+            <input
+                type="number"
+                name="height"
+                step="any"
+                min="0.01"
+                placeholder="Enter your height"
+                required
+            >
+
+            <button type="submit">Calculate BMI</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
